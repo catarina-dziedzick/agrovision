@@ -1,8 +1,21 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 import 'screens/main_screen.dart';
+import 'services/model_inspector.dart';
 
-void main() => runApp(const AgroVisionApp());
+//void main() => runApp(const AgroVisionApp());
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    await ModelInspector.inspect();
+  } catch (e) {
+    debugPrint('Erro ao carregar modelo: $e');
+  }
+
+  runApp(const AgroVisionApp());
+}
 
 class AgroVisionApp extends StatelessWidget {
   const AgroVisionApp({super.key});
