@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/app_theme.dart';
 import 'home_screen.dart';
 import 'capture_screen.dart';
 import 'settings_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final AppThemeController themeController;
+
+  const MainScreen({super.key, required this.themeController});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -14,10 +17,10 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _screens = [
-    HomeScreen(),
-    CaptureScreen(),
-    SettingsScreen(),
+  late final List<Widget> _screens = [
+    const HomeScreen(),
+    const CaptureScreen(),
+    SettingsScreen(themeController: widget.themeController),
   ];
 
   @override

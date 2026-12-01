@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/app_theme.dart';
+import 'history_screen.dart';
+
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  final AppThemeController themeController;
+
+  const SettingsScreen({super.key, required this.themeController});
 
   @override
   Widget build(BuildContext context) {
@@ -10,26 +15,43 @@ class SettingsScreen extends StatelessWidget {
         title: const Text('Ajustes'),
       ),
       body: ListView(
-        children: const [
-          ListTile(
-            leading: Icon(Icons.palette_outlined),
-            title: Text('Aparência'),
-            subtitle: Text('Tema do aplicativo'),
+        children: [
+          AnimatedBuilder(
+            animation: themeController,
+            builder: (context, _) => SwitchListTile(
+              secondary: const Icon(Icons.palette_outlined),
+              title: const Text('Modo escuro'),
+              subtitle: const Text('Aplicar tema escuro ao aplicativo'),
+              value: themeController.isDarkMode,
+              onChanged: (enabled) async {
+                try {
+                  await themeController.setDarkMode(enabled);
+                } catch (error) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Não foi possível salvar a preferência de tema: $error',
+                      ),
+                    ),
+                  );
+                }
+              },
+            ),
           ),
-          Divider(),
+          const Divider(),
           ListTile(
-            leading: Icon(Icons.storage_outlined),
-            title: Text('Armazenamento'),
-            subtitle: Text('Gerenciar análises'),
+            leading: const Icon(Icons.history),
+            title: const Text('Histórico'),
+            subtitle: const Text('Ver análises salvas'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const HistoryScreen()),
+            ),
           ),
-          Divider(),
-          ListTile(
-            leading: Icon(Icons.psychology_outlined),
-            title: Text('Inteligência artificial'),
-            subtitle: Text('Integração pendente'),
-          ),
-          Divider(),
-          ListTile(
+          const Divider(),
+          const ListTile(
             leading: Icon(Icons.info_outline),
             title: Text('Sobre o AgroVision'),
             subtitle: Text('Versão 1.0'),

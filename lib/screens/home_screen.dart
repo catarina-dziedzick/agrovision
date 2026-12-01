@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget {
       const SizedBox(height: 12),
       OutlinedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())), icon: const Icon(Icons.history), label: const Text('Histórico de análises'), style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56))),
       const SizedBox(height: 24),
-      const Card(child: Padding(padding: EdgeInsets.all(16), child: ListTile(leading: Icon(Icons.info_outline), title: Text('Modo demonstrativo'), subtitle: Text('A inteligência artificial ainda não está integrada. Nenhum resultado é um diagnóstico real.')))),
+      const Card(child: Padding(padding: EdgeInsets.all(16), child: ListTile(leading: Icon(Icons.info_outline), title: Text('Inteligência artificial em aprimoramento'), subtitle: Text('A inteligência artificial já está integrada e estamos trabalhando para melhorar sua acuracidade. Em caso de dúvidas, contate um especialista.')))),
     ])),
   );
 }

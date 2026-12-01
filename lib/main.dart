@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'services/app_theme.dart';
 import 'screens/main_screen.dart';
 import 'services/model_inspector.dart';
-
-//void main() => runApp(const AgroVisionApp());
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,16 +12,35 @@ Future<void> main() async {
     debugPrint('Erro ao carregar modelo: $e');
   }
 
-  runApp(const AgroVisionApp());
+  final themeController = await AppThemeController.load();
+  runApp(AgroVisionApp(themeController: themeController));
 }
 
 class AgroVisionApp extends StatelessWidget {
-  const AgroVisionApp({super.key});
+  final AppThemeController themeController;
+
+  const AgroVisionApp({super.key, required this.themeController});
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'AgroVision',
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF286541)), scaffoldBackgroundColor: const Color(0xFFF5F7F2)),
-    home: const MainScreen(),
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: themeController,
+    builder: (context, _) => MaterialApp(
+      title: 'AgroVision',
+      debugShowCheckedModeBanner: false,
+      themeMode: themeController.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF286541)),
+        scaffoldBackgroundColor: const Color(0xFFF5F7F2),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF286541),
+          brightness: Brightness.dark,
+        ),
+      ),
+      home: MainScreen(themeController: themeController),
+    ),
   );
 }
